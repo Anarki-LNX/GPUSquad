@@ -1,0 +1,45 @@
+name: Hardwarebericht / Hardware report
+description: Läuft es bei dir oder nicht? / Does it work for you or not?
+labels: [hardware]
+body:
+  - type: dropdown
+    id: ergebnis
+    attributes:
+      label: Ergebnis / Result
+      options:
+        - Läuft / Works
+        - Läuft teilweise / Partly works
+        - Läuft nicht / Does not work
+    validations:
+      required: true
+  - type: textarea
+    id: karten
+    attributes:
+      label: Grafikkarten / Graphics cards
+      description: Anzahl, Modell, Speicher, Anbindung, im Server oder über das Netz / Number, model, memory, connection, in the server or over the network
+    validations:
+      required: true
+  - type: textarea
+    id: rechner
+    attributes:
+      label: Rechner und System / Machine and system
+      description: Prozessor, Arbeitsspeicher, Linux, Kernel, Grafiktreiber / Processor, system memory, Linux, kernel, graphics driver
+    validations:
+      required: true
+  - type: input
+    id: motor
+    attributes:
+      label: Motor / Engine
+      description: Stand von llama.cpp, verändert oder nicht / llama.cpp version, modified or not
+    validations:
+      required: true
+  - type: textarea
+    id: messwerte
+    attributes:
+      label: Messwerte / Measurements
+      description: Je Zeile Modell und Fassung, Karten, Gesprächslänge, Vorausraten, Lesen, Schreiben, Zahl der Läufe, Datum / One line each with model and quantisation, cards, conversation length, guessing ahead, reading, writing, number of runs, date
+  - type: textarea
+    id: anmerkungen
+    attributes:
+      label: Was fiel auf? / Anything notable?
+      description: Auch Kleinigkeiten bei der Installation / Small things during installation count too

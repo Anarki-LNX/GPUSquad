@@ -1,0 +1,16 @@
+# Der Anschluss zum Malen. systemd hält ihn, nur der Server darf ihn öffnen. Die
+# erste Anfrage startet den Dienst. Ist das Modul Bilder ausgeschaltet, fragt
+# niemand, und der Dienst bleibt aus, auch nach einem Neustart.
+[Unit]
+Description=KI-Server, Anschluss zum Malen
+ConditionPathExists=/srv/kiserver/bilder/sd-cli
+
+[Socket]
+ListenStream=/run/kiserver-bilder/bilder.sock
+SocketUser=kiserver
+SocketMode=0600
+DirectoryMode=0755
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

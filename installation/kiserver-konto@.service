@@ -1,0 +1,8 @@
+# Legt für eine Person der Oberfläche ein neues Linux-Konto ki-NAME an. Hinter
+# dem @ steht ihre Nummer. Vorhandene Konten werden nie vergeben.
+[Unit]
+Description=KI-Server, Linux-Konto für Person %i
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/kiserver person-id %i

@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "id": "sprache",
+  "version": "1.0.0",
+  "lizenz": "AGPL-3.0-only",
+  "name": { "de": "Sprache", "en": "Voice" },
+  "kurz": { "de": "Mit deinen Modellen sprechen statt tippen.", "en": "Talk to your models instead of typing." },
+  "daten": {
+    "de": "Zugehört und gesprochen wird nur auf diesem Rechner. Der Ton wird nie gespeichert, das Gespräch als Text wie ein Chat. Es verlässt den Rechner nur, wenn du ein externes Modell wählst.",
+    "en": "Listening and speaking only happen on this computer. Sound is never stored, the conversation is kept as text like a chat. It only leaves the computer when you choose an external model."
+  },
+  "seite": "voice",
+  "nutzt": ["mikrofon", "grafikkarte", "eigene-daten"],
+  "plattenplatzMiB": 3584,
+  "ramMiB": 1024,
+  "vramMiB": 3584,
+  "dienst": { "rolle": "speech-service", "ramGrenzeMiB": 1600, "karte": true, "innennetz": true },
+  "dateien": [
+    {
+      "datei": "sherpa-onnx-v2.0.4-linux-x64-shared.tar.bz2",
+      "sha256": "941e4d2617bd6cc7a57c0b5db13d1066cecaf1972c500e885bbfd754d441f4d0",
+      "bytes": 45551496,
+      "ziel": "hoeren/programm",
+      "auspacken": true,
+      "lizenz": "Apache-2.0",
+      "nennung": { "de": "sherpa-onnx 2.0.4, Spracherkennung", "en": "sherpa-onnx 2.0.4, speech recognition" },
+      "quelle": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-v2.0.4-linux-x64-shared.tar.bz2"
+    },
+    {
+      "datei": "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2",
+      "sha256": "45894326b0394a80b928be7f80dad937e94275acd0ebbd8de356c95f4d539f9d",
+      "bytes": 488140948,
+      "ziel": "hoeren/modell",
+      "auspacken": true,
+      "lizenz": "CC-BY-4.0",
+      "nennung": { "de": "Parakeet TDT 0.6B v3 von NVIDIA, für sherpa-onnx umgewandelt und verkleinert (int8)", "en": "Parakeet TDT 0.6B v3 by NVIDIA, converted for sherpa-onnx and made smaller (int8)" },
+      "quelle": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2"
+    },
+    {
+      "datei": "llama-b13494-bin-ubuntu-vulkan-x64.tar.gz",
+      "sha256": "02f80114263ec5af6f4f63a2d981d592a878aba49e28a331ba198afcb650f2a2",
+      "bytes": 29358883,
+      "ziel": "sprechen/programm",
+      "auspacken": true,
+      "lizenz": "MIT",
+      "nennung": { "de": "llama.cpp b13494, rechnet die Stimme", "en": "llama.cpp b13494, computes the voice" },
+      "quelle": "https://github.com/ggml-org/llama.cpp/releases/download/b13494/llama-b13494-bin-ubuntu-vulkan-x64.tar.gz"
+    },
+    {
+      "datei": "ZONOS3-Mini-Q8_0.gguf",
+      "sha256": "60568efc88e2f9231f4f5c061e246421f575986642d72ab9ae68f77d6cf76be4",
+      "bytes": 854726208,
+      "ziel": "sprechen/ZONOS3-Mini-Q8_0.gguf",
+      "auspacken": false,
+      "lizenz": "Apache-2.0",
+      "nennung": { "de": "ZONOS3-Mini von Zyphra, Stimmen Wolfgang und Rupert", "en": "ZONOS3-Mini by Zyphra, voices Wolfgang and Rupert" },
+      "quelle": "https://huggingface.co/ggml-org/ZONOS3-Mini-GGUF/resolve/932e429e3c75b5eda8325bf9c21f6c3d2b3059e2/ZONOS3-Mini-Q8_0.gguf"
+    },
+    {
+      "datei": "mmproj-ZONOS3-Mini-F32.gguf",
+      "sha256": "aeeb92325b4b6927bef656390b78e1246148065f947d8b59c2663557a809414d",
+      "bytes": 1142502880,
+      "ziel": "sprechen/mmproj-ZONOS3-Mini-F32.gguf",
+      "auspacken": false,
+      "lizenz": "Apache-2.0",
+      "nennung": { "de": "ZONOS3-Mini von Zyphra, Teil für den Klang", "en": "ZONOS3-Mini by Zyphra, the part for the sound" },
+      "quelle": "https://huggingface.co/ggml-org/ZONOS3-Mini-GGUF/resolve/932e429e3c75b5eda8325bf9c21f6c3d2b3059e2/mmproj-ZONOS3-Mini-F32.gguf"
+    }
+  ]
+}

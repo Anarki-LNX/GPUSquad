@@ -1,0 +1,35 @@
+# Hält die Verbindungen zu Grafikkarten im Heimnetz. Ein eigener Dienst, damit
+# Modelle darauf weiterlaufen, während der Server aktualisiert wird. Er bekommt
+# Adressen und Codes vom Server und speichert selbst nichts.
+[Unit]
+Description=KI-Server, Karten im Heimnetz
+After=network.target
+
+[Service]
+User=kiserver
+Group=kiserver
+SupplementaryGroups=kiserver-motor
+ExecStart=/usr/local/bin/kiserver card-service
+Restart=always
+RestartSec=2
+RuntimeDirectory=kiserver-karten
+RuntimeDirectoryMode=0755
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+InaccessiblePaths=-/srv/kiserver -/var/lib/kiserver
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

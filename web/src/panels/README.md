@@ -1,0 +1,3 @@
+# panels
+
+Verlaufskurven und Einstellungen.

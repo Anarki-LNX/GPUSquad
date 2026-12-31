@@ -1,0 +1,11 @@
+[Unit]
+Description=KI-Server, jede Nacht sichern
+
+[Timer]
+OnCalendar=*-*-* 03:30
+# War der Rechner aus, wird beim nächsten Start nachgeholt.
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

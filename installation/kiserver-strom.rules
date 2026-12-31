@@ -1,0 +1,11 @@
+// What the account of the server may do beyond itself, nothing else: restart and
+// switch off this computer, and start the service that makes a new Linux account
+// ki-NAME. The page asks for an admin before.
+polkit.addRule(function (action, subject) {
+  if (subject.user !== "kiserver") return;
+  var allowed = ["org.freedesktop.login1.reboot", "org.freedesktop.login1.reboot-multiple-sessions",
+    "org.freedesktop.login1.power-off", "org.freedesktop.login1.power-off-multiple-sessions"];
+  if (allowed.indexOf(action.id) >= 0) return polkit.Result.YES;
+  if (action.id === "org.freedesktop.systemd1.manage-units" && action.lookup("verb") === "start" &&
+      /^kiserver-konto@[1-9][0-9]{0,8}\.service$/.test(action.lookup("unit"))) return polkit.Result.YES;
+});

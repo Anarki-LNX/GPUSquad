@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "bilder",
+  "version": "1.0.0",
+  "lizenz": "AGPL-3.0-only",
+  "name": { "de": "Bilder", "en": "Pictures" },
+  "kurz": { "de": "Du beschreibst ein Bild und deine Grafikkarte malt es.", "en": "You describe a picture and your graphics card paints it." },
+  "daten": {
+    "de": "Gemalt wird nur auf diesem Rechner. Deine Beschreibung verlässt ihn nur, wenn du sie von einem externen Modell ausarbeiten lässt. Jeder sieht nur die eigenen Bilder.",
+    "en": "Painting only happens on this computer. Your description only leaves it when you let an external model work it out. Everybody only sees their own pictures."
+  },
+  "seite": "pictures",
+  "nutzt": ["grafikkarte", "eigene-daten"],
+  "plattenplatzMiB": 8192,
+  "vramMiB": 7400
+}

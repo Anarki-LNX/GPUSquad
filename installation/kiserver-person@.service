@@ -1,0 +1,17 @@
+# Terminals, Git und Agenten einer Person, unter ihrem eigenen Linux-Konto.
+# Hinter dem @ steht die Nummer des Kontos. Nur dieses Konto, root und der
+# Server dürfen sich verbinden.
+[Unit]
+Description=KI-Server, Terminals des Kontos %i
+
+[Service]
+User=%i
+ExecStart=/usr/local/bin/kiserver terminal-service -socket /run/kiserver-person/%i/terminals.sock -allow-uid @UID@
+Restart=on-failure
+RuntimeDirectory=kiserver-person/%i
+RuntimeDirectoryMode=0755
+# Ein Update des Servers darf laufende Arbeit nicht beenden.
+X-RestartIfChanged=no
+
+[Install]
+WantedBy=multi-user.target

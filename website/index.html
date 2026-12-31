@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>GPUSquad: Alte Karten. Neuer Job.</title>
+<meta name="description" content="GPUSquad spannt alte und neue Grafikkarten zu einem selbst gehosteten KI-Server zusammen. Offener Quelltext, mit echten Messwerten von vier RX 570.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f14">
+<link rel="canonical" href="https://anarki-lnx.github.io/GPUSquad/">
+<link rel="alternate" hreflang="de" href="https://anarki-lnx.github.io/GPUSquad/">
+<link rel="alternate" hreflang="en" href="https://anarki-lnx.github.io/GPUSquad/en/">
+<link rel="alternate" hreflang="x-default" href="https://anarki-lnx.github.io/GPUSquad/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GPUSquad">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Alte Karten. Neuer Job.">
+<meta property="og:description" content="Viele Grafikkarten, ein KI-Server. Selbst gehostet.">
+<meta property="og:url" content="https://anarki-lnx.github.io/GPUSquad/">
+<meta property="og:image" content="https://anarki-lnx.github.io/GPUSquad/bilder/teilen-de.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Sechs gezeichnete Grafikkarten in einer Reihe, daneben das Logo GPU.Squad">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="bilder/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="schriften/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/seite.css">
+<script src="js/seite.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"GPUSquad","description":"Selbst gehostete Weboberfläche, die Grafikkarten zu einem KI-Server zusammenspannt.","codeRepository":"https://github.com/Anarki-LNX/GPUSquad","license":"https://www.gnu.org/licenses/agpl-3.0.html","programmingLanguage":["Go","TypeScript"],"runtimePlatform":"Linux","inLanguage":"de"}</script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+<!-- Ein Blatt aus dem Logo, sechsmal gedreht -->
+<svg class="lager" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="rotor" viewBox="40 40 120 120"><path d="M50.19 125.6A56 56 0 0 1 44.01 99.22Q64.89 111.54 84.8 105A16 16 0 0 0 90.87 113.14Q71.46 130.82 50.19 125.6Z"/><path d="M50.19 125.6A56 56 0 0 1 44.01 99.22Q64.89 111.54 84.8 105A16 16 0 0 0 90.87 113.14Q71.46 130.82 50.19 125.6Z" transform="rotate(60 100 100)"/><path d="M50.19 125.6A56 56 0 0 1 44.01 99.22Q64.89 111.54 84.8 105A16 16 0 0 0 90.87 113.14Q71.46 130.82 50.19 125.6Z" transform="rotate(120 100 100)"/><path d="M50.19 125.6A56 56 0 0 1 44.01 99.22Q64.89 111.54 84.8 105A16 16 0 0 0 90.87 113.14Q71.46 130.82 50.19 125.6Z" transform="rotate(180 100 100)"/><path d="M50.19 125.6A56 56 0 0 1 44.01 99.22Q64.89 111.54 84.8 105A16 16 0 0 0 90.87 113.14Q71.46 130.82 50.19 125.6Z" transform="rotate(240 100 100)"/><path d="M50.19 125.6A56 56 0 0 1 44.01 99.22Q64.89 111.54 84.8 105A16 16 0 0 0 90.87 113.14Q71.46 130.82 50.19 125.6Z" transform="rotate(300 100 100)"/></symbol>
+</svg>
+
+<header class="kopf">
+  <a class="marke" href="index.html"><img src="bilder/logo.svg" width="184" height="32" alt="GPUSquad"></a>
+  <nav aria-label="Hauptmenü">
+    <a href="#tempo">Tempo</a>
+    <a href="#squad">Squad bauen</a>
+    <a href="#funktionen">Was es kann</a>
+    <a href="#start">Starten</a>
+  </nav>
+  <a class="sprache" href="en/index.html" lang="en" hreflang="en">English</a>
+</header>
+
+<main id="inhalt">
+<section class="held">
+  <div class="rig" aria-hidden="true"><div class="buehne">
+    <div class="schiene s1"></div><div class="schiene s2"></div>
+    <div class="karte k1">
+      <div class="platte"><svg class="rotor" focusable="false"><use href="#rotor"/></svg><svg class="rotor" focusable="false"><use href="#rotor"/></svg></div><div class="kante"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="blende"></div><div class="fall"></div>
+    </div>
+    <div class="karte k2">
+      <div class="platte"><svg class="rotor" focusable="false"><use href="#rotor"/></svg><svg class="rotor" focusable="false"><use href="#rotor"/></svg></div><div class="kante"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="blende"></div><div class="fall"></div>
+    </div>
+    <div class="karte k3">
+      <div class="platte"><svg class="rotor" focusable="false"><use href="#rotor"/></svg><svg class="rotor" focusable="false"><use href="#rotor"/></svg></div><div class="kante"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="blende"></div><div class="fall"></div>
+    </div>
+    <div class="karte k4">
+      <div class="platte"><svg class="rotor" focusable="false"><use href="#rotor"/></svg><svg class="rotor" focusable="false"><use href="#rotor"/></svg></div><div class="kante"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="blende"></div><div class="fall"></div>
+    </div>
+    <div class="karte k5">
+      <div class="platte"><svg class="rotor" focusable="false"><use href="#rotor"/></svg><svg class="rotor" focusable="false"><use href="#rotor"/></svg></div><div class="kante"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="blende"></div><div class="fall"></div>
+    </div>
+    <div class="karte k6">
+      <div class="platte"><svg class="rotor" focusable="false"><use href="#rotor"/></svg><svg class="rotor" focusable="false"><use href="#rotor"/></svg></div><div class="kante"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="blende"></div><div class="fall"></div>
+    </div>
+  </div></div>
+  <div class="held-text">
+    <h1>Alte <span class="w">Karten<b>.</b></span> Neuer <span class="w">Job<b>.</b></span></h1>
+    <p class="vor">GPUSquad spannt alte und neue Grafikkarten zu einem <span class="w">KI-Server</span> zusammen. Selbst gehostet, im Browser bedient, entstanden auf einem alten <span class="w">Mining-Rig</span>.</p>
+    <p class="wege"><a class="knopf" href="#start">Ohne Karten ausprobieren</a> <a class="leise" href="https://github.com/Anarki-LNX/GPUSquad">Code auf GitHub</a></p>
+  </div>
+  <div class="held-fuss">
+    <p>Version 0.1.0, Vorabversion. Illustration mit sechs Karten. Das echte Rig läuft zurzeit mit vier RX 570.</p>
+    <fieldset class="luefter" hidden>
+      <legend>Lüfter</legend>
+      <label><input type="radio" name="luefter" value="0"><span>Aus</span></label>
+      <label><input type="radio" name="luefter" value="1" checked><span>50 %</span></label>
+      <label><input type="radio" name="luefter" value="2.4"><span>100 %</span></label>
+    </fieldset>
+  </div>
+</section>
+
+<section class="tempo" id="tempo">
+  <div class="kopfzeile">
+    <h2>Gleiche Karten, fast doppeltes <span class="w">Tempo<b>.</b></span></h2>
+    <p>Vier RX 570 mit je 8 GB schreiben mit <span class="w">Qwen4-35B-A3B</span> rund 40 Token pro Sekunde. Am Morgen desselben Tages waren es 20,7. Schau dir den Unterschied an.</p>
+  </div>
+  <div class="rennen">
+    <figure class="bahn alt">
+      <figcaption><strong>20,7</strong> <span>Token/s<br>morgens</span></figcaption>
+      <p class="strom"><span>Früher</span><span> haben</span><span> diese</span><span> Karten</span><span> Tag</span><span> und</span><span> Nacht</span><span> Zahlen</span><span> ge</span><span>raten</span><span>.</span><span> Heute</span><span> rech</span><span>nen</span><span> sie</span><span> Sätze</span><span>.</span><span> Jede</span><span> hält</span><span> ein</span><span> paar</span><span> Schichten</span><span> des</span><span> Modells</span><span>,</span><span> und</span><span> jedes</span><span> Token</span><span> wandert</span><span> einmal</span><span> durch</span><span> alle</span><span> hindurch</span><span>.</span><span> Erst</span><span> Karte</span><span> eins</span><span>,</span><span> dann</span><span> zwei</span><span>,</span><span> dann</span><span> drei</span><span>,</span><span> dann</span><span> vier</span><span>.</span><span> Am</span><span> Ende</span><span> steht</span><span> ein</span><span> Stück</span><span> Wort</span><span>,</span><span> und</span><span> die</span><span> Runde</span><span> be</span><span>ginnt</span><span> von</span><span> vorn</span><span>.</span><span> Vier</span><span>zig</span><span> Runden</span><span> in</span><span> einer</span><span> Sekunde</span><span> klingen</span><span> nach</span><span> wenig</span><span>.</span><span> Zum</span><span> Mit</span><span>lesen</span><span> ist</span><span> das</span><span> längst</span><span> schneller</span><span>,</span><span> als</span><span> du</span><span> liest</span><span>.</span><span> Und</span><span> der</span><span> Text</span><span> bleibt</span><span> dabei</span><span> bei</span><span> dir</span><span> zu</span><span> Hause</span><span>,</span><span> auf</span><span> Karten</span><span>,</span><span> die</span><span> andere</span><span> schon</span><span> auf</span><span>ge</span><span>geben</span><span> hatten</span><span>.</span></p>
+    </figure>
+    <figure class="bahn neu">
+      <figcaption><strong>39,6</strong> <span>Token/s<br>abends</span></figcaption>
+      <p class="strom" aria-hidden="true"><span>Früher</span><span> haben</span><span> diese</span><span> Karten</span><span> Tag</span><span> und</span><span> Nacht</span><span> Zahlen</span><span> ge</span><span>raten</span><span>.</span><span> Heute</span><span> rech</span><span>nen</span><span> sie</span><span> Sätze</span><span>.</span><span> Jede</span><span> hält</span><span> ein</span><span> paar</span><span> Schichten</span><span> des</span><span> Modells</span><span>,</span><span> und</span><span> jedes</span><span> Token</span><span> wandert</span><span> einmal</span><span> durch</span><span> alle</span><span> hindurch</span><span>.</span><span> Erst</span><span> Karte</span><span> eins</span><span>,</span><span> dann</span><span> zwei</span><span>,</span><span> dann</span><span> drei</span><span>,</span><span> dann</span><span> vier</span><span>.</span><span> Am</span><span> Ende</span><span> steht</span><span> ein</span><span> Stück</span><span> Wort</span><span>,</span><span> und</span><span> die</span><span> Runde</span><span> be</span><span>ginnt</span><span> von</span><span> vorn</span><span>.</span><span> Vier</span><span>zig</span><span> Runden</span><span> in</span><span> einer</span><span> Sekunde</span><span> klingen</span><span> nach</span><span> wenig</span><span>.</span><span> Zum</span><span> Mit</span><span>lesen</span><span> ist</span><span> das</span><span> längst</span><span> schneller</span><span>,</span><span> als</span><span> du</span><span> liest</span><span>.</span><span> Und</span><span> der</span><span> Text</span><span> bleibt</span><span> dabei</span><span> bei</span><span> dir</span><span> zu</span><span> Hause</span><span>,</span><span> auf</span><span> Karten</span><span>,</span><span> die</span><span> andere</span><span> schon</span><span> auf</span><span>ge</span><span>geben</span><span> hatten</span><span>.</span></p>
+    </figure>
+  </div>
+  <div class="rennfuss">
+    <button class="knopf" id="rennen" type="button" hidden>Rennen starten</button>
+    <p>Nachgestellt im gemessenen Tempo, kein Mitschnitt. Der Text ist von uns und vereinfacht in Token zerlegt. Gemessen am 30.12.2026 im Chat, <span class="w">Qwen4-35B-A3B</span> UD-Q4_K_M, vier RX 570.</p>
+  </div>
+
+  <div class="herkunft">
+    <div>
+      <h3>Woher das Tempo kommt</h3>
+      <p>Ein großer Teil stammt aus <a href="https://github.com/yuyoi/Rosetta-Valight"><span class="w">Rosetta-Valight</span></a> (MIT-Lizenz). Das Projekt bringt eigene Rechenprogramme für diese alten Karten mit. Dazu kommen ein neuerer Stand von llama.cpp und Vorausraten: Das Modell rät ein Token vorweg und prüft es gleich mit.</p>
+      <p>Mit und ohne Beschleunigung kamen in vier Fragen Zeichen für Zeichen dieselben Antworten heraus.</p>
+    </div>
+    <ol class="stufen">
+      <li class="b26"><span>llama.cpp b13494, alle Schalter aus</span><strong>26,1</strong></li>
+      <li class="b35"><span>dazu Vorausraten und Wortwahl auf der Karte</span><strong>35,3</strong></li>
+      <li class="b42"><span>dazu <span class="w">Rosetta-Valight</span>, zwei Läufe</span><strong>41,7 und 42,7</strong></li>
+    </ol>
+    <p class="notiz">Token pro Sekunde, Mitte aus drei kurzen Aufgaben. Eigener Versuch am 30.12.2026 außerhalb der Weboberfläche, gleiches Modell, gleiche vier Karten.</p>
+  </div>
+</section>
+
+<section class="squad" id="squad">
+  <div class="kopfzeile">
+    <h2>Steck dein Squad <span class="w">zusammen<b>.</b></span></h2>
+    <p>Das sind die Karten, mit denen GPUSquad bisher läuft. Schalte sie zu und ab und sieh, wie sich die Schichten eines Modells verteilen.</p>
+  </div>
+  <fieldset class="modelle" hidden>
+    <legend>Modell</legend>
+    <label><input type="radio" name="modell" value="llama"><span>Llama-3.2-3B <small>1,9 GB</small></span></label>
+    <label><input type="radio" name="modell" value="qwen" checked><span><span class="w">Qwen4-35B-A3B</span> <small>23,7 GB</small></span></label>
+    <label><input type="radio" name="modell" value="nemo"><span><span class="w">NemoChonk-95B-A7B</span> <small>38 GB</small></span></label>
+  </fieldset>
+  <div class="regal">
+    <button class="platz gb8" type="button" id="rx1" aria-pressed="true">
+      <span class="kuehler"><svg class="rotor" focusable="false"><use href="#rotor"/></svg></span>
+      <span class="name">RX 570 <small>Server, 8 GB</small></span>
+      <span class="speicher"><span class="frei"></span><span class="lagen"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    </button>
+    <button class="platz gb8" type="button" id="rx2" aria-pressed="true">
+      <span class="kuehler"><svg class="rotor" focusable="false"><use href="#rotor"/></svg></span>
+      <span class="name">RX 570 <small>Server, 8 GB</small></span>
+      <span class="speicher"><span class="frei"></span><span class="lagen"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    </button>
+    <button class="platz gb8" type="button" id="rx3" aria-pressed="true">
+      <span class="kuehler"><svg class="rotor" focusable="false"><use href="#rotor"/></svg></span>
+      <span class="name">RX 570 <small>Server, 8 GB</small></span>
+      <span class="speicher"><span class="frei"></span><span class="lagen"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    </button>
+    <button class="platz gb8" type="button" id="rx4" aria-pressed="true">
+      <span class="kuehler"><svg class="rotor" focusable="false"><use href="#rotor"/></svg></span>
+      <span class="name">RX 570 <small>Server, 8 GB</small></span>
+      <span class="speicher"><span class="frei"></span><span class="lagen"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    </button>
+    <button class="platz gb16 netz" type="button" id="pc" aria-pressed="false">
+      <span class="kuehler"><svg class="rotor" focusable="false"><use href="#rotor"/></svg></span>
+      <span class="name">RX 7800 XT <small>PC, 16 GB</small></span>
+      <span class="speicher"><span class="frei"></span><span class="lagen"></span></span>
+    </button>
+    <button class="platz gb12 netz" type="button" id="lap" aria-pressed="false">
+      <span class="kuehler"><svg class="rotor" focusable="false"><use href="#rotor"/></svg></span>
+      <span class="name">RTX 5070 Ti <small>Laptop, 12 GB</small></span>
+      <span class="speicher"><span class="frei"></span><span class="lagen"></span></span>
+    </button>
+  </div>
+  <div class="urteil" data-urteil="gut">
+    <p class="ampel" aria-live="polite"><strong id="urteil">Passt</strong> <span id="grund">42 Schichten auf 4 Karten.</span></p>
+    <p class="mess"><strong id="messwert">39,6 Token/s</strong> <span id="messtext">gemessen am 30.12.2026</span></p>
+  </div>
+  <p class="notiz">Vereinfachte Veranschaulichung. Sie rechnet mit gleich großen Schichten, 1 GB Platz fürs Gespräch und einem Rest, der auf jeder Karte frei bleibt. Das echte Programm liest die wirkliche Größe jeder Schicht aus der Modelldatei. Messwerte erscheinen nur bei Kombinationen, die wirklich gelaufen sind.</p>
+</section>
+
+<section class="weg" id="verteilung">
+  <h2>Ein Modell ist ein <span class="w">Stapel<b>.</b></span> Stapel kann man <span class="w">teilen<b>.</b></span></h2>
+  <ol class="schritte">
+    <li>
+      <svg viewBox="0 0 320 120" aria-hidden="true"><g class="grau"><rect x="0" y="96" width="14" height="24"/><rect x="20" y="70" width="14" height="50"/><rect x="40" y="30" width="14" height="90"/><rect x="60" y="30" width="14" height="90"/><rect x="80" y="54" width="14" height="66"/><rect x="100" y="12" width="14" height="108"/><rect x="120" y="54" width="14" height="66"/><rect x="140" y="30" width="14" height="90"/><rect x="160" y="70" width="14" height="50"/><rect x="180" y="12" width="14" height="108"/><rect x="200" y="54" width="14" height="66"/><rect x="220" y="30" width="14" height="90"/><rect x="240" y="96" width="14" height="24"/><rect x="260" y="54" width="14" height="66"/><rect x="280" y="30" width="14" height="90"/><rect x="300" y="70" width="14" height="50"/></g><path class="linie" d="M0 6H314"/></svg>
+      <h3>Wiegen</h3>
+      <p>Schichten sind verschieden schwer. Bei NemoChonk sind es 45 bis 1.399 MiB. GPUSquad liest jede einzeln aus der Datei und rechnet, bevor etwas lädt.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 320 120" aria-hidden="true"><g class="rahmen"><rect x="1" y="1" width="68" height="118"/><rect x="83" y="1" width="68" height="118"/><rect x="165" y="1" width="68" height="118"/><rect x="247" y="1" width="68" height="118"/></g><g class="glut"><rect x="9" y="99" width="52" height="12"/><rect x="9" y="83" width="52" height="12"/><rect x="9" y="67" width="52" height="12"/><rect x="9" y="51" width="52" height="12"/><rect x="9" y="35" width="52" height="12"/><rect x="91" y="99" width="52" height="12"/><rect x="91" y="83" width="52" height="12"/><rect x="91" y="67" width="52" height="12"/><rect x="91" y="51" width="52" height="12"/><rect x="91" y="35" width="52" height="12"/><rect x="173" y="99" width="52" height="12"/><rect x="173" y="83" width="52" height="12"/></g></svg>
+      <h3>Füllen</h3>
+      <p>So wenige Karten wie möglich, denn jeder Übergang kostet Zeit. Was auf eine Karte passt, bekommt nur eine. Auf jeder bleibt etwas Speicher frei.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 320 120" aria-hidden="true"><path class="linie" d="M0 60H320"/><g class="grau"><rect x="20" y="30" width="60" height="60"/><rect x="110" y="30" width="60" height="60"/></g><rect class="voll" x="240" y="30" width="60" height="60"/><path class="linie strich" d="M205 8V112"/></svg>
+      <h3>Zu Ende rechnen</h3>
+      <p>Liegt alles auf PC und Laptop, macht eine Karte im Server den letzten Schritt. Durchs Heimnetz gehen so 3 statt 36 MB pro Sekunde (Qwen4, 30.12.2026).</p>
+    </li>
+  </ol>
+</section>
+
+<section class="werte">
+  <h2>Gemessen, nicht <span class="w">versprochen<b>.</b></span></h2>
+  <div class="tafel" tabindex="0" role="region" aria-label="Messwerte">
+  <table>
+    <thead><tr><th scope="col">Modell</th><th scope="col">Karten</th><th scope="col">Token/s</th><th scope="col">Datum</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span class="w">Qwen4-35B-A3B</span> <small>UD-Q4_K_M</small></th><td>4 × RX 570</td><td class="zahl">39,6</td><td>30.12.2026</td></tr>
+      <tr><th scope="row"><span class="w">Qwen4-35B-A3B</span> <small>UD-Q4_K_M</small></th><td>RX 7800 XT, RTX 5070 Ti Laptop, letzter Schritt auf RX 570</td><td class="zahl">44,7</td><td>30.12.2026</td></tr>
+      <tr><th scope="row"><span class="w">NemoChonk-95B-A7B</span> <small>UD-Q2_K_XL</small></th><td>RX 7800 XT, RTX 5070 Ti Laptop, 3 × RX 570</td><td class="zahl">24,6</td><td>30.12.2026</td></tr>
+      <tr><th scope="row"><span class="w">NemoChonk-95B-A7B</span> <small>UD-Q2_K_XL</small></th><td>RX 7800 XT, 4 × RX 570</td><td class="zahl">20,4</td><td>30.12.2026</td></tr>
+      <tr><th scope="row">Inkling 2 Mini <small>UD-Q4_K_XL</small></th><td>RX 7800 XT, RTX 5070 Ti Laptop, 1 × RX 570</td><td class="zahl">27,9</td><td>30.12.2026</td></tr>
+      <tr><th scope="row">Llama-3.2-3B <small>Q4_K_M, direkt mit llama.cpp</small></th><td>1 × RX 570</td><td class="zahl">60</td><td>29.12.2026</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="notiz">Schreibtempo. Wenige Läufe auf einem einzigen Aufbau: ein Server mit vier RX 570, ein PC und ein Laptop im selben Heimnetz mit 1 Gbit. Das zeigt eine Richtung und ist kein Beweis. Bei dir kann es anders aussehen.</p>
+</section>
+
+<section class="kann" id="funktionen">
+  <h2>Ein Rig, eine <span class="w">Oberfläche<b>.</b></span></h2>
+  <dl>
+    <div><dt>Modelle</dt><dd>Suchen, laden, entladen. Eine Ampel sagt vorher, ob es passt und was dafür weichen müsste.</dd></div>
+    <div><dt>Chat</dt><dd>Mit Internetsuche, Seitenleser und Rechner, Schritte und Quellen sichtbar. Antworten laufen weiter, wenn du die Seite verlässt.</dd></div>
+    <div><dt>Team</dt><dd>Mehrere Modelle beantworten dieselbe Frage. Eines fasst zusammen und nennt die Widersprüche.</dd></div>
+    <div><dt>Bilder</dt><dd>Malen mit Z-Image Turbo auf den eigenen Karten. Jeder sieht nur seine Bilder.</dd></div>
+    <div><dt>Projekte</dt><dd>Agenten arbeiten in einem abgeschotteten Kasten an deinem Code, mit Zeitleiste zum Nachlesen.</dd></div>
+    <div><dt>Terminals</dt><dd>Dauerhaft im Browser und über SSH. Zumachen, später weitermachen.</dd></div>
+    <div><dt>Lüfter</dt><dd>Je Karte einstellbar. Ab 75 °C drehen sie immer voll. Dazu Temperatur, Leistung und Speicher live.</dd></div>
+    <div><dt>Heimnetz</dt><dd>PC und Laptop leihen ihre Karte her. Dort läuft nur ein kleiner Helfer, die Modelle bleiben auf dem Server.</dd></div>
+    <div><dt>Updates</dt><dd>Antwortet die neue Version nicht, geht es von selbst zurück. Geladene Modelle laufen weiter, solange sich der Rechenteil nicht ändert.</dd></div>
+  </dl>
+</section>
+
+<section class="sicher" id="sicherheit">
+  <div class="sicher-innen">
+  <div class="sicher-kopf">
+    <h2>Der Motor hat kein <span class="w">Netz<b>.</b></span> Mit <span class="w">Absicht<b>.</b></span></h2>
+    <svg class="zelle" viewBox="0 0 560 210" role="img" aria-label="Schaubild: Die Leitung aus dem Heimnetz endet am Server. Der Motor sitzt dahinter in einer eigenen Zelle.">
+      <path d="M0 85H170" fill="none" stroke="#14100d" stroke-width="8"/>
+      <rect x="170" y="30" width="120" height="110" fill="#14100d"/><path d="M190 58h80M190 85h80M190 112h80" stroke="#ff701c" stroke-width="7" stroke-dasharray="7 7"/>
+      <path d="M306 60v50M318 60v50" stroke="#14100d" stroke-width="5"/>
+      <rect x="390" y="4" width="162" height="162" fill="#14100d"/><path d="M334 85h56" stroke="#14100d" stroke-width="8" stroke-dasharray="8 8"/>
+      <use class="rotor" href="#rotor" x="406" y="20" width="130" height="130"/>
+      <text x="0" y="64">Heimnetz</text><text x="170" y="172">Server</text><text x="390" y="198">Motor</text>
+    </svg>
+  </div>
+  <ul>
+    <li><h3>Getrennte Konten</h3><p>Nach der Installation laufen Server, Rechenmotor und Terminals unter eigenen Linux-Konten. Der Motor bekommt nur, was der Server ihm reicht.</p></li>
+    <li><h3>Agenten im Kasten</h3><p>System nur lesbar, nur dieses eine Projekt, kein Netz. Braucht ein Befehl das Netz, fragt er dich vorher. Er erreicht dann auch dein Heimnetz.</p></li>
+    <li><h3>Verschlüsselt im Haus</h3><p>Eigenes Zertifikat, Passwörter mit Argon2id. Karten anderer Rechner rechnen nur mit Code und über TLS mit.</p></li>
+    <li><h3>Protokoll mit Kette</h3><p>Nachträgliche Änderungen fallen auf. Wer root ist, kann trotzdem alles neu berechnen. Das sagen wir dazu.</p></li>
+  </ul>
+  </div>
+</section>
+
+<section class="start" id="start">
+  <div class="kopfzeile">
+    <h2>Fünf erfundene Karten, zwei <span class="w">Befehle<b>.</b></span></h2>
+    <p>Zum Reinschauen brauchst du keine Grafikkarte. Die Simulation erfindet einen Rechner mit fünf Karten. Nötig sind Linux, git, Go 1.27 und Node 26.</p>
+  </div>
+  <div class="befehle">
+    <div class="block"><h3>Holen</h3><pre tabindex="0"><code>git clone https://github.com/Anarki-LNX/GPUSquad.git
+cd GPUSquad</code></pre></div>
+    <div class="block"><h3>Bauen und starten</h3><pre tabindex="0"><code>go run ./tools/check
+./bin/kiserver -simulate five</code></pre><p>Danach <code>http://localhost:8090</code> öffnen.</p></div>
+    <div class="block"><h3>Mit echten Karten installieren</h3><pre tabindex="0"><code>sudo ./bin/kiserver install
+sudo kiserver engine-add ORDNER_MIT_LLAMA_SERVER</code></pre><p>Dafür brauchst du systemd, <code>git</code>, <code>bubblewrap</code>, <code>vulkaninfo</code> und ein gebautes llama.cpp.</p></div>
+  </div>
+  <p class="notiz">Der Befehl heißt vorerst noch <code>kiserver</code>, so hieß das Projekt bisher.</p>
+</section>
+
+<section class="grenzen" id="grenzen">
+  <h2>Was noch nicht <span class="w">geht<b>.</b></span></h2>
+  <ul>
+    <li>Erprobt ist genau ein Aufbau. Außerhalb davon ist alles offen.</li>
+    <li>Der schnelle Motor zusammen mit Karten aus dem Heimnetz ist kaum erprobt.</li>
+    <li>Mehr Karten heißt mehr Platz, nicht automatisch mehr Tempo. Die Karten rechnen nacheinander.</li>
+    <li>Nur Linux. Pakete für Arch, Debian und Fedora fehlen noch.</li>
+    <li>Plugins sind eine Idee und noch kein Knopf. Themes brauchen einen neuen Bau.</li>
+    <li>Die Dokumentation ist überwiegend deutsch.</li>
+  </ul>
+</section>
+
+<section class="schluss">
+  <svg class="rotor gross" aria-hidden="true" focusable="false"><use href="#rotor"/></svg>
+  <h2>Da liegt doch noch eine Karte im <span class="w">Schrank<b>.</b></span></h2>
+  <p><a class="knopf" href="https://github.com/Anarki-LNX/GPUSquad">GPUSquad auf GitHub</a></p>
+</section>
+</main>
+
+<footer class="fuss">
+  <nav aria-label="Rechtliches und Links">
+    <a href="https://github.com/Anarki-LNX/GPUSquad">Quelltext</a>
+    <a href="https://github.com/Anarki-LNX/GPUSquad/blob/main/LICENSE">Lizenz AGPL-3.0</a>
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+  </nav>
+  <p>Produktnamen und Marken gehören ihren Inhabern. GPUSquad steht mit keinem Kartenhersteller in Verbindung. Schriften: Mona Sans und JetBrains Mono, beide SIL Open Font License.</p>
+</footer>
+
+</body>
+</html>

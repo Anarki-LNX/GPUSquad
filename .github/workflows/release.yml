@@ -1,0 +1,83 @@
+# Builds a release when a version tag like v0.1.0 is pushed. The result is a
+# draft: a person looks at it and publishes it.
+name: release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+*"]
+
+permissions: {}
+
+jobs:
+  # Runs foreign code (npm, Go modules), so it can only read.
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - name: Test and build the interface
+        run: go run ./tools/check
+      - name: Read the scripts
+        run: shellcheck install.sh
+      - name: Build the files
+        env:
+          TAG: ${{ github.ref_name }}
+        run: go run ./tools/release -tag "$TAG"
+      - name: Start the program without the source folder
+        run: |
+          set -euo pipefail
+          files="$PWD/bin/release"
+          cd "$(mktemp -d)"
+          (cd "$files" && sha256sum --check --strict SHA256SUMS)
+          for f in "$files"/*.tar.gz; do tar -xzf "$f"; done
+          program=$(find . -maxdepth 1 -type f -perm -u+x ! -name '*.sh' ! -name kartenhelfer)
+          "$program" version
+          "$program" serve -simulate five -data "$PWD/data" -listen 127.0.0.1:18090 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl -fsS --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:18090/ -o page.html
+          grep -qi '<!doctype html>' page.html
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: bin/release/
+          if-no-files-found: error
+          retention-days: 7
+
+  # May write, but runs nothing from the source or from packages.
+  draft:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+      # A signed note by GitHub: these files come from this workflow and commit.
+      # Private repositories can only do that with a company plan.
+      - if: ${{ !github.event.repository.private }}
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: release/*
+      - name: Create the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: gh release create "$TAG" release/* --repo "$REPO" --verify-tag --draft --title "GPUSquad $TAG" --notes "Draft. Please add what has changed before publishing."

@@ -1,0 +1,49 @@
+# Das Programm eines Moduls. Aus der einen Vorlage für alle Module: ein
+# Wegwerf-Konto, kein Netz, keine Daten von GPUSquad. Karten sieht nur ein Modul,
+# dessen Beschreibung das verlangt. Es startet mit der ersten Anfrage am Anschluss
+# und beendet sich selbst.
+[Unit]
+Description=KI-Server, Modul @ID@
+Requires=kiserver-modul-@ID@.socket
+After=kiserver-modul-@ID@.socket
+# Wer immer wieder abstürzt, bleibt aus, statt den Rechner zu beschäftigen.
+StartLimitIntervalSec=600
+StartLimitBurst=10
+
+[Service]
+DynamicUser=yes
+ExecStart=@START@
+WorkingDirectory=/srv/kiserver/module/@ID@
+Restart=on-failure
+RestartSec=5
+UMask=0077
+Environment=HOME=/tmp
+# Wird der Arbeitsspeicher knapp, trifft es zuerst das Modul und nicht den Motor.
+MemoryMax=@RAM@M
+MemorySwapMax=0
+OOMScoreAdjust=500
+TasksMax=256
+PrivateNetwork=yes
+@GERAETE@
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+InaccessiblePaths=-/srv/kiserver/projekte -/srv/kiserver/sicherungen -/srv/kiserver/modelle -/srv/kiserver/bilder -/srv/kiserver/suche -/var/lib/kiserver
+ProtectProc=invisible
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictAddressFamilies=@ANSCHLUESSE@
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+# Ein fremdes Programm bekommt sonst ein Nein, statt sofort beendet zu werden.
+SystemCallErrorNumber=EPERM
+LockPersonality=yes

@@ -1,0 +1,28 @@
+# Hält die Lüfter der Karten auf der gewählten Mindestdrehzahl und den Prozessor
+# wach, damit er zwischen den Karten nicht bremst. Nur root darf beides
+# stellen, darum ein eigener Dienst ohne Netz, der nur eine Datei mit Kartennummern
+# und Prozenten liest. Endet er, auch nach einem Absturz, regeln die Karten selbst.
+[Unit]
+Description=KI-Server, Lüfter
+
+[Service]
+ExecStart=/usr/local/bin/kiserver fan-service
+ExecStopPost=/usr/local/bin/kiserver fan-service -auto
+Restart=always
+RestartSec=2
+RuntimeDirectory=kiserver-luefter
+PrivateNetwork=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

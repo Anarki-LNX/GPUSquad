@@ -1,0 +1,10 @@
+[Unit]
+Description=KI-Server, nächtliche Sicherung mit Probe
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/kiserver backup-daily
+Nice=19
+IOSchedulingClass=idle
+PrivateNetwork=yes
+PrivateTmp=yes

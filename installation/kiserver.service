@@ -1,0 +1,38 @@
+# Der Server: Anmeldung, Schnittstelle, Oberfläche. Darf weder Karten noch
+# Terminals direkt anfassen und hat keine Verwaltungsrechte.
+[Unit]
+Description=KI-Server, Oberfläche und Verwaltung
+After=network.target kiserver-motor.service kiserver-karten.service
+Wants=kiserver-motor.service kiserver-karten.service
+
+[Service]
+User=kiserver
+Group=kiserver
+SupplementaryGroups=kiserver-motor
+ExecStart=/usr/local/bin/kiserver serve -installed -tls -listen :8443 -listen-http :8090
+Restart=on-failure
+RestartSec=2
+StateDirectory=kiserver
+StateDirectoryMode=0700
+# Der Schlüssel für gespeicherte API-Schlüssel, verschlüsselt für diesen Rechner.
+LoadCredentialEncrypted=geheim:/etc/credstore.encrypted/kiserver-geheim
+UMask=0027
+# Der gemeinsame Ordner mit dem Motor bleibt auch bei dessen Neustart derselbe.
+ReadWritePaths=/srv/kiserver/modelle /run/kiserver-motor
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

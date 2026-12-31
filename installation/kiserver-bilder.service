@@ -1,0 +1,33 @@
+# Malt Bilder. Fremde Modelldateien werden nur hier gelesen: ohne Netz, ohne
+# Zugriff auf Datenbank, Projekte und Benutzerordner. Er startet mit der ersten
+# Anfrage an kiserver-bilder.socket und endet, wenn das Modul ausgeschaltet wird.
+[Unit]
+Description=KI-Server, Bilder
+Requires=kiserver-bilder.socket
+After=kiserver-bilder.socket
+
+[Service]
+User=kiserver-motor
+Group=kiserver-motor
+SupplementaryGroups=render video
+ExecStart=/usr/local/bin/kiserver image-service
+Restart=on-failure
+RestartSec=5
+# Vorbereitete Rechenschritte der Karten, sonst dauert jedes Bild länger.
+CacheDirectory=kiserver-bilder
+Environment=HOME=/var/cache/kiserver-bilder XDG_CACHE_HOME=/var/cache/kiserver-bilder
+UMask=0027
+PrivateNetwork=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+InaccessiblePaths=-/srv/kiserver/projekte -/srv/kiserver/sicherungen -/var/lib/kiserver -/run/kiserver-motor
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+CapabilityBoundingSet=
+LockPersonality=yes

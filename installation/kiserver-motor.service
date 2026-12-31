@@ -1,0 +1,35 @@
+# Der Motor (llama-server). Fremde Modelldateien werden nur hier gelesen: ohne
+# Internet, ohne Zugriff auf Datenbank, Projekte und Benutzerordner.
+[Unit]
+Description=KI-Server, Motor
+StartLimitIntervalSec=0
+
+[Service]
+User=kiserver-motor
+Group=kiserver-motor
+SupplementaryGroups=render video
+ExecStart=/usr/local/bin/kiserver engine-service
+Restart=always
+RestartSec=3
+RuntimeDirectory=kiserver-motor
+RuntimeDirectoryMode=0750
+RuntimeDirectoryPreserve=yes
+UMask=0027
+# Ein eigenes, leeres Netz: weder Internet noch Dienste dieses Rechners.
+PrivateNetwork=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+InaccessiblePaths=-/srv/kiserver/projekte -/srv/kiserver/sicherungen -/var/lib/kiserver
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+CapabilityBoundingSet=
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

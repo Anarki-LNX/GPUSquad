@@ -1,0 +1,13 @@
+# Der Anschluss zu einem Modul. systemd hält ihn, nur der Server darf ihn öffnen.
+[Unit]
+Description=KI-Server, Anschluss zum Modul @ID@
+
+[Socket]
+ListenStream=/run/kiserver-modul/@ID@.sock
+SocketUser=kiserver
+SocketMode=0600
+DirectoryMode=0755
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

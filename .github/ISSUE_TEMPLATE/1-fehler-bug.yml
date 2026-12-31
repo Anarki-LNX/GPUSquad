@@ -1,0 +1,72 @@
+name: Fehler / Bug
+description: Etwas geht nicht / Something does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Sicherheitslücke?** Bitte nicht hier, sondern privat über den Reiter **Security**.
+        **Security hole?** Please not here, report it privately in the **Security** tab.
+
+        Streich Rechnernamen, Benutzernamen, Adressen, Schlüssel und Codes heraus.
+        Remove host names, user names, addresses, keys and codes.
+  - type: textarea
+    id: was
+    attributes:
+      label: Was ist passiert? / What happened?
+      description: Und was hast du erwartet? / And what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Wie lässt es sich nachstellen? / How to reproduce it?
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: fassung
+    attributes:
+      label: Fassung / Version
+      description: "`kiserver version`"
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Linux und Kernel / Linux and kernel
+      placeholder: "Debian 13, 6.12"
+    validations:
+      required: true
+  - type: textarea
+    id: karten
+    attributes:
+      label: Grafikkarten / Graphics cards
+      description: Modell, Speicher, Treiber, Riser, im Server oder über das Netz / Model, memory, driver, riser, in the server or over the network
+  - type: input
+    id: motor
+    attributes:
+      label: Motor / Engine
+      description: Stand von llama.cpp, verändert oder nicht / llama.cpp version, modified or not
+  - type: input
+    id: modell
+    attributes:
+      label: Modell und Einstellungen / Model and settings
+      description: Fassung, Karten, Vorausraten / Quantisation, cards, guessing ahead
+  - type: textarea
+    id: protokoll
+    attributes:
+      label: Protokoll / Log
+      description: "`sudo journalctl -u kiserver -u kiserver-motor -n 50`"
+      render: text
+  - type: checkboxes
+    id: privat
+    attributes:
+      label: Datenschutz / Privacy
+      options:
+        - label: Ich habe alles Private entfernt. / I removed everything private.
+          required: true

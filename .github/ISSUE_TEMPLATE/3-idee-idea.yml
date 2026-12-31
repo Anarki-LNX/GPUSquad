@@ -1,0 +1,21 @@
+name: Idee / Idea
+description: Etwas fehlt oder könnte besser sein / Something is missing or could be better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Was willst du erreichen? / What do you want to achieve?
+      description: Beschreib zuerst das Problem, nicht die Lösung. / Describe the problem first, not the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: vorschlag
+    attributes:
+      label: Wie könnte es aussehen? / What could it look like?
+  - type: checkboxes
+    id: mithilfe
+    attributes:
+      label: Mithilfe / Helping out
+      options:
+        - label: Ich kann dabei helfen oder testen. / I can help or test.
